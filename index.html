@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Air Hockey | 2-Player Duel</title>
+<meta name="description" content="Air hockey for two on one phone. Each player holds and slides their own mallet, and the first to reach the target score wins. You can also play solo against the computer.">
+<meta name="theme-color" content="#0b1530">
+<link rel="canonical" href="https://wenyen-hsu.github.io/airhockey-xcard/">
+<!-- X Player Card: X reads these tags to embed the game in a post. tools/build.mjs fills in https://wenyen-hsu.github.io/airhockey-xcard from site.config.json. -->
+<meta name="twitter:card" content="player">
+<meta name="twitter:site" content="@vm3jp6u04">
+<meta name="twitter:title" content="Air Hockey | 2-Player Duel">
+<meta name="twitter:description" content="Air hockey for two on one phone. Each player holds and slides their own mallet, and the first to reach the target score wins. You can also play solo against the computer.">
+<meta name="twitter:image" content="https://wenyen-hsu.github.io/airhockey-xcard/card.png?v=a3e2a65310">
+<meta name="twitter:image:alt" content="Air Hockey title screen: a dark blue table with red and cyan mallets and the words “Air Hockey: 2 Players · Tap to Play”">
+<meta name="twitter:player" content="https://wenyen-hsu.github.io/airhockey-xcard/play/">
+<meta name="twitter:player:width" content="480">
+<meta name="twitter:player:height" content="480">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Air Hockey">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Air Hockey | 2-Player Duel">
+<meta property="og:description" content="Air hockey for two on one phone. Each player holds and slides their own mallet, and the first to reach the target score wins. You can also play solo against the computer.">
+<meta property="og:url" content="https://wenyen-hsu.github.io/airhockey-xcard/">
+<meta property="og:image" content="https://wenyen-hsu.github.io/airhockey-xcard/card.png?v=a3e2a65310">
+<meta property="og:image:secure_url" content="https://wenyen-hsu.github.io/airhockey-xcard/card.png?v=a3e2a65310">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="Air Hockey title screen: a dark blue table with red and cyan mallets and the words “Air Hockey: 2 Players · Tap to Play”">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css?v=a3e2a65310">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="Air hockey table" tabindex="0"></canvas>
+  <button id="pauseBtn" class="pause" type="button" aria-label="Pause" hidden>Ⅱ</button>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1>Air Hockey</h1>
+      <p class="tagline">2 Players · Tap to Play</p>
+      <div class="controls">
+        <div class="row" role="group" aria-label="Mode">
+          <span class="label">Mode</span>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-mode="duo" class="on" aria-pressed="true">2 Players</button>
+            <button type="button" data-mode="single" aria-pressed="false">vs Computer</button>
+          </div>
+        </div>
+        <div class="row" role="group" aria-label="Winning score">
+          <span class="label">First to</span>
+          <div class="seg" id="winSeg">
+            <button type="button" data-win="3" aria-pressed="false">3</button>
+            <button type="button" data-win="5" aria-pressed="false">5</button>
+            <button type="button" data-win="7" class="on" aria-pressed="true">7</button>
+            <button type="button" data-win="11" aria-pressed="false">11</button>
+          </div>
+        </div>
+        <button id="startBtn" class="primary" type="button">Start</button>
+        <div class="row foot">
+          <button id="soundBtn" class="ghost" type="button" aria-pressed="false">Sound: Off</button>
+          <span class="hint" id="hint">Hold and drag the mallet on your own half</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay" hidden>
+    <div class="panel">
+      <h2>Paused</h2>
+      <p class="score-line" id="pauseScore"></p>
+      <button id="resumeBtn" class="primary" type="button">Resume</button>
+      <button id="quitBtn" class="ghost" type="button">Main Menu</button>
+    </div>
+  </div>
+
+  <div id="over" class="overlay" hidden>
+    <div class="panel">
+      <h2 id="overTitle">Game Over</h2>
+      <p class="score-line" id="overScore"></p>
+      <button id="againBtn" class="primary" type="button">Play Again</button>
+      <button id="menuBtn" class="ghost" type="button">Main Menu</button>
+    </div>
+  </div>
+
+  <p id="live" class="sr" aria-live="polite"></p>
+</div>
+<noscript><p style="color:#fff;text-align:center;padding:2em">This game requires JavaScript.</p></noscript>
+<script type="module" src="./main.js?v=a3e2a65310"></script>
+</body>
+</html>
